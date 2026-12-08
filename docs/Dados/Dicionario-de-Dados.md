@@ -46,19 +46,27 @@ geolocation: liga-se por prefixo de CEP (zip_code_prefix) a customers e sellers
 - ⚠️ Os nomes de algumas colunas vêm com erro de digitação no original (`product_name_lenght`).
 - `product_weight_g` e as dimensões ajudam a explicar o frete.
 
-## Armadilhas conhecidas (confirmar na Etapa 2)
-Hipóteses a **verificar com os dados**. Não são fatos aceitos sem checagem:
-- [ ] Pedidos com status `delivered`, mas sem `order_delivered_customer_date`
-- [ ] Datas fora de ordem (ex.: postagem antes da aprovação)
-- [ ] `order_reviews` com mais de uma avaliação para o mesmo pedido
-- [ ] `geolocation` com muitas linhas repetidas por CEP
-- [ ] Meses das pontas (fim de 2016 e fim de 2018) com poucos pedidos
-- [ ] Categorias de produto nulas ou sem tradução
+## Armadilhas confirmadas (Etapa 2)
+Verificadas em `notebooks/01_exploracao.ipynb`. As decisões estão em [[Decisoes/README|Decisões]].
+- [x] 8 pedidos `delivered` sem data de entrega → fora do cálculo de atraso
+- [x] 1.350 pedidos postados antes da aprovação (mediana de ~17 h) e 23 entregues antes da postagem → duração da etapa = NULL
+- [x] 551 pedidos com mais de uma avaliação; 814 `review_id` repetidos → 1 avaliação por pedido
+- [x] `geolocation`: 261.831 linhas idênticas e várias coordenadas por CEP → 19.010 CEPs
+- [x] 2016 (329 pedidos) e set–out/2018 (20 pedidos, 19 cancelados) → fora do período
+- [x] 610 produtos sem categoria; 2 categorias sem tradução → `sem_categoria` e tradução manual
+- [x] 775 pedidos sem nenhum item (603 indisponíveis, 164 cancelados, nenhum entregue) → não afetam a análise de entregas
+- [x] A data prometida nunca tem horário → atraso comparado por data
 
-## Qualidade (preencher na Etapa 2)
-| Tabela | Linhas | Nulos relevantes | Duplicados | Observações |
+## Qualidade (dados brutos → banco)
+| Tabela | Linhas brutas | Linhas no banco | Nulos relevantes | Tratamento |
 |---|---|---|---|---|
-| orders | | | | |
-| order_items | | | | |
-| order_reviews | | | | |
-| … | | | | |
+| orders | 99.441 | 99.441 | datas de etapas ainda não ocorridas | mantidos (o status explica) |
+| order_items | 112.650 | 112.650 | — | — |
+| customers | 99.441 | 99.441 | — | CEP com 5 dígitos |
+| sellers | 3.095 | 3.095 | — | CEP com 5 dígitos |
+| products | 32.951 | 32.951 | 610 sem categoria | `sem_categoria` |
+| order_reviews | 99.224 | 98.673 | comentários opcionais | 1 por pedido |
+| order_payments | 103.886 | 103.886 | — | — |
+| geolocation | 1.000.163 | 19.010 | — | mediana de lat/lng por CEP |
+
+Validação do ETL: 0 itens sem pedido, produto ou vendedor; 0 pedidos sem cliente; `PRAGMA foreign_key_check` sem erros.
