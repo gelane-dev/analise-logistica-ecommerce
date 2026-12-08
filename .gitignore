@@ -39,11 +39,14 @@ desktop.ini
 .obsidian/
 
 # ---------------------------------------------------------------
-# Power BI
-# O .pbix É versionado (é o entregável do dashboard).
-# Se passar de ~50 MB, versione um template .pbit no lugar.
+# Power BI: o dashboard é gerado por scripts/gerar_pbip.py
 # ---------------------------------------------------------------
+*.pbix
 ~$*.pbix
+dashboard/*.pdf
 
 # Notas pessoais do vault (não versionadas)
 docs/_privado/
+
+# Projeto Power BI gerado localmente (aponta para caminhos desta máquina)
+dashboard/pbip/
