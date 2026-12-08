@@ -68,13 +68,11 @@ As consultas usam `JOIN`, `GROUP BY`/`HAVING`, CTEs, `CASE`, funções de janela
 
 ## Dashboard (Power BI)
 
-São três páginas: **visão geral** (indicadores, atraso por mês e por estado), **atraso x satisfação** e **etapas, frete e vendedores**, com filtros de período, região e estado. O modelo, as medidas DAX e os números de controle estão em [`dashboard/README.md`](dashboard/README.md).
+São três páginas, com filtros de período, região e estado. O dashboard é **gerado como código** (`scripts/gerar_pbip.py`): o modelo em estrela, as medidas DAX e os visuais ficam versionados como texto, no formato de projeto do Power BI (TMDL + PBIR). Os detalhes estão em [`dashboard/README.md`](dashboard/README.md).
 
-<!-- prints do dashboard
 ![Visão geral](dashboard/img/01_visao_geral.png)
 ![Atraso x satisfação](dashboard/img/02_atraso_satisfacao.png)
-![Etapas e vendedores](dashboard/img/03_etapas_vendedores.png)
--->
+![Etapas, frete e vendedores](dashboard/img/03_etapas_vendedores.png)
 
 ## Tratamento dos dados
 
@@ -111,13 +109,14 @@ O ETL também checa a integridade referencial (itens sem pedido, pedidos sem cli
 │   ├── etl.py               # CSV → limpeza → SQLite (com validação de integridade)
 │   ├── rodar_consultas.py   # executa sql/0*.sql → reports/tabelas/
 │   ├── gerar_graficos.py    # reports/tabelas/ → reports/figuras/
-│   └── exportar_powerbi.py  # views → CSVs do modelo do dashboard
+│   ├── exportar_powerbi.py  # views → CSVs do modelo do dashboard
+│   └── gerar_pbip.py        # dashboard como código: projeto Power BI (TMDL + PBIR)
 ├── sql/
 │   ├── schema.sql           # DDL: tabelas, chaves e índices
 │   ├── views/               # vw_fato_pedidos e vw_fato_pedido_vendedor (regras de negócio)
 │   └── 01…06_*.sql          # uma consulta comentada por pergunta
 ├── reports/           # tabelas (CSV) e figuras (PNG) geradas
-├── dashboard/         # Power BI: guia, tema e prints
+├── dashboard/         # Power BI: documentação do modelo, tema e prints
 └── docs/              # documentação do projeto: métricas, decisões e dicionário de dados
 ```
 
@@ -137,6 +136,7 @@ python scripts/etl.py               # gera data/processed/olist.db (~20 s)
 python scripts/rodar_consultas.py   # executa as consultas e salva os resultados
 python scripts/gerar_graficos.py    # gera os gráficos
 python scripts/exportar_powerbi.py  # gera os dados do dashboard
+python scripts/gerar_pbip.py        # gera o dashboard: abra dashboard/pbip/AnaliseLogistica.pbip no Power BI Desktop
 ```
 
 ## Fonte dos dados
