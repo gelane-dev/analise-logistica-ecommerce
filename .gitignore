@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+# Dados: os CSVs da Olist (~120 MB) e o banco gerado NÃO vão pro Git.
+# Quem clonar o repo baixa os dados seguindo data/README.md.
+# ---------------------------------------------------------------
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Bancos SQLite gerados pelo ETL (em qualquer pasta)
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos compactados baixados do Kaggle
+*.zip
+
+# Credenciais do Kaggle — nunca commitar
+kaggle.json
+.env
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Editores / SO / Obsidian
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.obsidian/
+
+# ---------------------------------------------------------------
+# Power BI
+# O .pbix É versionado (é o entregável do dashboard).
+# Se passar de ~50 MB, versione um template .pbit no lugar.
+# ---------------------------------------------------------------
+~$*.pbix

@@ -1,0 +1,8 @@
+# Normaliza quebras de linha (Windows CRLF x Linux LF) para arquivos de texto
+* text=auto
+
+# Binários: o Git não tenta fazer diff/merge
+*.pbix binary
+*.pbit binary
+*.png  binary
+*.jpg  binary
