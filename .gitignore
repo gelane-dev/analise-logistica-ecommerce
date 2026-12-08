@@ -44,3 +44,6 @@ desktop.ini
 # Se passar de ~50 MB, versione um template .pbit no lugar.
 # ---------------------------------------------------------------
 ~$*.pbix
+
+# Notas pessoais do vault (não versionadas)
+docs/_privado/

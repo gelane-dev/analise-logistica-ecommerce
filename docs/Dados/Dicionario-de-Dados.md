@@ -47,7 +47,7 @@ geolocation: liga-se por prefixo de CEP (zip_code_prefix) a customers e sellers
 - `product_weight_g` e as dimensões ajudam a explicar o frete.
 
 ## Armadilhas confirmadas (Etapa 2)
-Verificadas em `notebooks/01_exploracao.ipynb`. As decisões estão em [[Decisoes/README|Decisões]].
+Verificadas em `notebooks/01_exploracao.ipynb`. As decisões estão em [Decisões](../Decisoes/README.md).
 - [x] 8 pedidos `delivered` sem data de entrega → fora do cálculo de atraso
 - [x] 1.350 pedidos postados antes da aprovação (mediana de ~17 h) e 23 entregues antes da postagem → duração da etapa = NULL
 - [x] 551 pedidos com mais de uma avaliação; 814 `review_id` repetidos → 1 avaliação por pedido

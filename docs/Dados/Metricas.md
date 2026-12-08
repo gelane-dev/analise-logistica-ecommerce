@@ -4,7 +4,7 @@ Toda métrica tem uma **definição escrita**: numerador, denominador e o que fi
 
 ## Universo
 - **Pedido entregue:** `order_status = 'delivered'` **e** `order_delivered_customer_date` preenchida (96.470 no total; 96.203 no período).
-- **Período:** compras de 01/01/2017 a 31/08/2018 → [[Decisoes/README#D005: período de análise|D005]].
+- **Período:** compras de 01/01/2017 a 31/08/2018 → [D005](../Decisoes/README.md#d005-período-de-análise).
 
 ## Taxa de atraso
 - **Numerador:** entregues com `date(entrega) > date(prometida)`
