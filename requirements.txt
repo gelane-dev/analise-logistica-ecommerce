@@ -1,0 +1,16 @@
+# Manipulação e limpeza de dados
+pandas>=2.2
+numpy>=1.26
+
+# Gráficos da análise exploratória
+matplotlib>=3.8
+seaborn>=0.13
+
+# Teste estatístico (pergunta 4: atraso x nota)
+scipy>=1.11
+
+# Notebooks de exploração
+jupyterlab>=4.0
+
+# Download do dataset pela linha de comando (opcional)
+kaggle>=1.6
