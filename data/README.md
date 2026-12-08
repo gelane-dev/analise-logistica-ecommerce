@@ -26,6 +26,13 @@ Os arquivos de dados **não são versionados** (ficam no `.gitignore`). Para rep
 kaggle datasets download -d olistbr/brazilian-ecommerce -p data/raw --unzip
 ```
 
+## Opção C: download direto, sem login (curl)
+
+```bash
+curl -L -o data/raw/olist.zip https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce
+tar -xf data/raw/olist.zip -C data/raw     # funciona no Windows 10+, Linux e macOS
+```
+
 ## Arquivos esperados em `data/raw/`
 
 | Arquivo | Conteúdo |
